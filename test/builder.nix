@@ -621,6 +621,25 @@ in {
       symlinksWithOldGo = check "1.24.13" true;
     };
 
+  godebug-appends-user-value = let
+    godebug = version: env:
+      (vendorEnvApp.build {
+        go = (go-bin.fromGoMod (./fixtures/host-tool-app + "/go.mod")) // {inherit version;};
+        inherit env;
+      }).drvAttrs.GODEBUG;
+  in
+    assertEq "godebug-appends-user-value" {
+      newGo = "embedfollowsymlinks=1";
+      newGoWithUser = "embedfollowsymlinks=1,http2debug=1";
+      oldGo = "";
+      oldGoWithUser = "http2debug=1";
+    } {
+      newGo = godebug "1.27.4" {};
+      newGoWithUser = godebug "1.27.4" {GODEBUG = "http2debug=1";};
+      oldGo = godebug "1.24.13" {};
+      oldGoWithUser = godebug "1.24.13" {GODEBUG = "http2debug=1";};
+    };
+
   mkModuleCopyCommands-works-with-tildes-symlink = let
     inherit (import ../builder/modules-txt.nix {inherit (pkgs) lib;}) mkAnnotation mkRemoteModuleEntry mkRemoteReplaceTrailers isUnusedReplace;
     inherit

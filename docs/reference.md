@@ -155,7 +155,7 @@ Most tools call the `go` command, so they need a Go on your `PATH` too. In CI, p
 
 ## Builder Functions
 
-All builders apply environment variables in three tiers: builder defaults, then `attrs.env`, then required invariants. User-provided `attrs.env` values override defaults such as `GOFLAGS` and `GODEBUG`, but the following vars are always enforced and cannot be overridden:
+All builders apply environment variables in three tiers: builder defaults, then `attrs.env`, then required invariants. User-provided `attrs.env` values override defaults such as `GOFLAGS`. A `GODEBUG` value is appended to the builder's own: on Go 1.25 and later that is `embedfollowsymlinks=1`, which `//go:embed` needs to read the symlinked vendor tree. The following vars are always enforced and cannot be overridden:
 
 | Variable      | Value              | Reason                                                                                   |
 | :------------ | :----------------- | :--------------------------------------------------------------------------------------- |

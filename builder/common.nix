@@ -66,12 +66,15 @@ in {
         ++ hostTools;
 
       env =
-        {
-          GOFLAGS = computedGoFlags;
-          GODEBUG = lib.optionalString (lib.versionAtLeast go.version "1.25") "embedfollowsymlinks=1";
-        }
+        {GOFLAGS = computedGoFlags;}
         // userEnv
         // {
+          # Appended, not replaced: without embedfollowsymlinks=1, //go:embed
+          # rejects the symlinked vendor files Go 1.25+ builds use.
+          GODEBUG = concatStringsSep "," (lib.filter (s: s != "") [
+            (lib.optionalString (lib.versionAtLeast go.version "1.25") "embedfollowsymlinks=1")
+            (userEnv.GODEBUG or "")
+          ]);
           inherit GOOS GOARCH CGO_ENABLED;
           GO111MODULE = "on";
           GOTOOLCHAIN = "local";
