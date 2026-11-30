@@ -472,18 +472,13 @@ func (r *Resolver) resolveRemoteModule(m modulestxt.Module, scheduler *hashSched
 		versioned = replacements[path].OldVersion != ""
 	}
 
-	goVersion := m.GoVersion
-	if result.reused && result.goVersion != "" {
-		goVersion = result.goVersion
-	}
-
 	return manifest.Module{
 		Path:            path,
 		Version:         version,
 		RequiredVersion: requiredVersion,
 		Versioned:       versioned,
 		Packages:        m.Packages,
-		GoVersion:       goVersion,
+		GoVersion:       m.GoVersion,
 		Hash:            result.hash,
 		ReplacedPath:    replacedPath,
 		Implicit:        !m.Explicit,

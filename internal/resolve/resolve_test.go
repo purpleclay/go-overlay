@@ -788,7 +788,6 @@ func TestResolveRemoteModulesHashReuse(t *testing.T) {
 			wantHashCalls: 0,
 			wantHash:      "sha256-cached-foo",
 			wantVersion:   "v1.2.3",
-			wantGoVersion: "1.22",
 		},
 		{
 			name:          "HashesWhenVersionDiffers",
@@ -818,16 +817,14 @@ func TestResolveRemoteModulesHashReuse(t *testing.T) {
 			wantGoVersion2: "",
 		},
 		{
-			name:           "ReusesBothWhenAllMatch",
-			downloads:      []moduleDownload{fooDownload, barDownload},
-			existingMods:   map[string]manifest.Module{"example.com/foo": fooExisting, "example.com/bar": barExisting},
-			wantHashCalls:  0,
-			wantHash:       "sha256-cached-foo",
-			wantVersion:    "v1.2.3",
-			wantGoVersion:  "1.22",
-			wantVersion2:   "v2.0.0",
-			wantHash2:      "sha256-cached-bar",
-			wantGoVersion2: "1.23",
+			name:          "ReusesBothWhenAllMatch",
+			downloads:     []moduleDownload{fooDownload, barDownload},
+			existingMods:  map[string]manifest.Module{"example.com/foo": fooExisting, "example.com/bar": barExisting},
+			wantHashCalls: 0,
+			wantHash:      "sha256-cached-foo",
+			wantVersion:   "v1.2.3",
+			wantVersion2:  "v2.0.0",
+			wantHash2:     "sha256-cached-bar",
 		},
 		{
 			name:      "HashesWhenCachedHashIsEmpty",
@@ -977,7 +974,6 @@ func TestResolveRemoteModulesHashReuse(t *testing.T) {
 			wantHashCalls:    0,
 			wantHash:         "sha256-replace-cached",
 			wantVersion:      "v1.2.3",
-			wantGoVersion:    "1.22",
 			wantReplacedPath: "example.com/foo-fork",
 		},
 		{
@@ -1002,6 +998,21 @@ func TestResolveRemoteModulesHashReuse(t *testing.T) {
 			downloads: []moduleDownload{fooDownload},
 			existingMods: map[string]manifest.Module{"example.com/foo": {
 				Path: "example.com/foo", Version: "v1.2.3", Hash: "sha256-cached-foo",
+			}},
+			wantHashCalls: 0,
+			wantHash:      "sha256-cached-foo",
+			wantVersion:   "v1.2.3",
+			wantGoVersion: "1.26.0",
+			wantPackages:  []string{"example.com/foo"},
+		},
+		{
+			name: "TakesGoVersionFromModulesTxtOverCachedEntry",
+			modules: []modulestxt.Module{
+				{Path: "example.com/foo", Version: "v1.2.3", Explicit: true, GoVersion: "1.26.0", Packages: []string{"example.com/foo"}},
+			},
+			downloads: []moduleDownload{fooDownload},
+			existingMods: map[string]manifest.Module{"example.com/foo": {
+				Path: "example.com/foo", Version: "v1.2.3", Hash: "sha256-cached-foo", GoVersion: "1.99",
 			}},
 			wantHashCalls: 0,
 			wantHash:      "sha256-cached-foo",

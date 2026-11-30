@@ -21,15 +21,11 @@ type contentKey struct {
 }
 
 // hashResult is the outcome of resolving one contentKey's hash, either
-// reused from an existing manifest or computed fresh. goVersion carries the
-// reused entry's own recorded go directive forward, if it has one — the
-// same override resolveRemoteModule applied inline before this scheduler
-// existed.
+// reused from an existing manifest or computed fresh.
 type hashResult struct {
-	hash      string
-	reused    bool
-	goVersion string
-	err       error
+	hash   string
+	reused bool
+	err    error
 }
 
 // isUnusedReplace reports whether m is a replace directive go.mod declares
@@ -160,7 +156,7 @@ func (s *hashScheduler) submit(key contentKey) {
 	if entry, ok := s.existing[key]; ok {
 		start := time.Now()
 		s.reportStarted(key)
-		result := hashResult{hash: entry.Hash, reused: true, goVersion: entry.GoVersion}
+		result := hashResult{hash: entry.Hash, reused: true}
 		s.reportHashed(key, result, time.Since(start))
 		s.store(key, result)
 		return
