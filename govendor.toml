@@ -4,8 +4,8 @@ schema = 4
 
 [mod]
   [mod."charm.land/lipgloss/v2"]
-    version = "v2.1.1"
-    hash = "sha256-ppnSfXTbOLfQhP5Awri/JIW4xH92AvDazdKnQWaEkk4="
+    version = "v2.1.2"
+    hash = "sha256-jU2qRcWiD0i0lXfCY91+vkAc3L02TH+MvTJ3O8t+bto="
     go = "1.26.0"
     packages = ["charm.land/lipgloss/v2", "charm.land/lipgloss/v2/compat", "charm.land/lipgloss/v2/table"]
   [mod."github.com/BurntSushi/toml"]
@@ -34,13 +34,13 @@ schema = 4
     go = "1.25.0"
     packages = ["github.com/charmbracelet/colorprofile"]
   [mod."github.com/charmbracelet/ultraviolet"]
-    version = "v0.0.0-20260811164956-006e29f97886"
-    hash = "sha256-yCXV58PFdrl5jeCS8jyWF5X+5Ndye8W5hxux9981O6E="
-    go = "1.25.0"
+    version = "v0.0.0-20261229025949-248a43a2084f"
+    hash = "sha256-XcZdQI/u1tIqHd6ajNu39TitM+vbEiFiSVBzrJ6qUbI="
+    go = "1.26.0"
     packages = ["github.com/charmbracelet/ultraviolet"]
   [mod."github.com/charmbracelet/x/ansi"]
-    version = "v0.11.8"
-    hash = "sha256-IyGyFE/grl7aNEZEMXzmUl+X7qb8HaMAfmJXWhoRLQQ="
+    version = "v0.11.9"
+    hash = "sha256-7ug55TWTkYcBZYeqMmrwZt8tnZexToF2+8z/oGoKV2A="
     go = "1.24.2"
     packages = ["github.com/charmbracelet/x/ansi", "github.com/charmbracelet/x/ansi/kitty", "github.com/charmbracelet/x/ansi/parser"]
   [mod."github.com/charmbracelet/x/term"]
@@ -89,9 +89,9 @@ schema = 4
     go = "1.12"
     packages = ["github.com/lucasb-eyer/go-colorful"]
   [mod."github.com/mattn/go-runewidth"]
-    version = "v0.0.24"
-    hash = "sha256-t2uvZkmlTXQCj76p4poI9y82iziJX2lF44UhkLgLN40="
-    go = "1.20"
+    version = "v0.0.30"
+    hash = "sha256-2idyB8BVjqiwBOmBteKMTM9uBfr96g29k8hqJWjlndE="
+    go = "1.23"
     packages = ["github.com/mattn/go-runewidth"]
   [mod."github.com/muesli/cancelreader"]
     version = "v0.2.2"
@@ -169,8 +169,8 @@ schema = 4
     go = "1.17"
     packages = ["github.com/stretchr/testify/assert", "github.com/stretchr/testify/assert/yaml", "github.com/stretchr/testify/internal/difflib", "github.com/stretchr/testify/internal/spew", "github.com/stretchr/testify/require"]
   [mod."github.com/xo/terminfo"]
-    version = "v0.0.0-20220910002029-abceb7e1c41e"
-    hash = "sha256-GyCDxxMQhXA3Pi/TsWXpA8cX5akEoZV7CFx4RO3rARU="
+    version = "v1.0.0"
+    hash = "sha256-WRD2MrAHjXy2/DWPmUew1ojVQzamOJM3EEWmZedpYKs="
     go = "1.19"
     packages = ["github.com/xo/terminfo"]
   [mod."go.yaml.in/yaml/v3"]
