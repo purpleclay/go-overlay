@@ -129,8 +129,8 @@ schema = 4
     go = "1.20"
     packages = ["github.com/nix-community/go-nix/pkg/nar", "github.com/nix-community/go-nix/pkg/wire"]
   [mod."github.com/purpleclay/chomp"]
-    version = "v0.8.0"
-    hash = "sha256-rzVlDwRSv0mH6Ey7ppnbqH3xtVN40adSK12MsNHqLC0="
+    version = "v0.8.1"
+    hash = "sha256-7GScpGeD4/xNcMiL3I1ukB4XPywJq3N640GjHhmcwtU="
     go = "1.22.12"
     packages = ["github.com/purpleclay/chomp"]
   [mod."github.com/purpleclay/conker"]
